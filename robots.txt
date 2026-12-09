@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://elbridge.com/sitemap.xml
+Disallow: /
