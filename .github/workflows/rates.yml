@@ -1,0 +1,53 @@
+name: Refresh reference rates
+
+# Keeps the footer rate strip current without a data subscription.
+#
+# Runs on a schedule, and also on every push: a deploy from a local build
+# ships whatever rates.json was in the tree at the time, so re-running here
+# immediately afterwards means a deploy can never leave stale numbers on the
+# site. Commits made with GITHUB_TOKEN do not start further workflow runs, so
+# the push trigger cannot loop.
+on:
+  schedule:
+    # Times are UTC and cron does not follow US daylight saving, so each slot
+    # is chosen to sit safely after its release in BOTH EST and EDT.
+    #   13:30 UTC  = 08:30 EST / 09:30 EDT -- after the NY Fed posts SOFR
+    #   23:00 UTC  = 18:00 EST / 19:00 EDT -- after Treasury (~15:30 ET) and
+    #                the Fed's H.15 (~16:15 ET) have both posted
+    - cron: "30 13 * * 1-5"
+    - cron: "0 23 * * 1-5"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rates
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch published rates
+        run: python3 .github/scripts/fetch_rates.py
+
+      - name: Write them into the pages
+        run: python3 .github/scripts/apply_rates.py .
+
+      - name: Commit if anything moved
+        run: |
+          set -euo pipefail
+          git config user.name  "Elbridge"
+          git config user.email "admin@elbridge.com"
+          if git diff --quiet; then
+            echo "No change in published rates."
+            exit 0
+          fi
+          git add -A
+          git commit -m "Reference rates: $(python3 -c "import json;d=json.load(open('rates.json'));print(d.get('ust_date','')or d.get('sofr_date',''))")"
+          git push
