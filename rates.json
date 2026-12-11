@@ -1,20 +1,20 @@
 {
-  "fetched_at": "2026-12-10T11:00:39Z",
+  "fetched_at": "2026-12-11T06:46:45Z",
   "prime": 7.0,
   "sofr": 3.91,
-  "sofr_30d_avg": 3.936,
-  "sofr_avg_date": "2026-12-09",
-  "sofr_date": "2026-12-08",
+  "sofr_30d_avg": 3.937,
+  "sofr_avg_date": "2026-12-10",
+  "sofr_date": "2026-12-09",
   "status": {
     "prime": "ok",
     "sofr": "ok",
     "sofr_30d_avg": "ok",
     "treasury": "ok"
   },
-  "ust_10y": 4.92,
+  "ust_10y": 4.93,
   "ust_2y": 4.78,
-  "ust_30y": 5.31,
+  "ust_30y": 5.3,
   "ust_5y": 4.78,
   "ust_7y": 4.84,
-  "ust_date": "2026-12-09"
+  "ust_date": "2026-12-10"
 }
