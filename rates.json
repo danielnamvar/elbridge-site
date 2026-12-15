@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-15T10:57:51Z",
+  "fetched_at": "2026-12-15T16:23:57Z",
   "prime": 7.25,
-  "sofr": 4.13,
-  "sofr_30d_avg": 3.969,
-  "sofr_avg_date": "2026-12-14",
-  "sofr_date": "2026-12-11",
+  "sofr": 4.14,
+  "sofr_30d_avg": 3.977,
+  "sofr_avg_date": "2026-12-15",
+  "sofr_date": "2026-12-14",
   "status": {
     "prime": "ok",
     "sofr": "ok",
